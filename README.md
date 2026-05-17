@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Шашки Pro — Современная веб-платформа для игры в шашки
 
-## Getting Started
+Полнофункциональная веб-платформа для игры в шашки с ИИ-противником, анализом партий и красивым интерфейсом.
 
-First, run the development server:
+## Для кого это
+
+- **Любители шашек** — играй против ИИ разной сложности или с другом на одном экране
+- **Начинающие игроки** — подсказки ходов и AI Coach помогут улучшить навыки
+- **Любители быстрых игр** — режим блиц-дуэлей с таймером на 3 минуты
+
+## Почему это ценно
+
+В отличие от тысяч простых шашечных сайтов, Шашки Pro предлагает:
+- **AI Coach** — анализирует каждый ход после партии и показывает ошибки
+- **Система рейтинга** — ELO-рейтинг растёт с каждой победой
+- **Блиц-режим** — быстрые дуэли для тех, кто ценит время
+- **Прогресс** — вся статистика и история партий сохраняются
+
+## Функционал
+
+### Игровые режимы
+- **Против ИИ** — 4 уровня сложности (Новичок, Любитель, Эксперт, Мастер)
+- **Игра вдвоём** — на одном устройстве
+- **Блиц-дуэль** — 3 минуты на каждого игрока
+
+### Игровая логика
+- Полные правила шашек
+- Обязательные взятия и цепные взятия
+- Превращение в дамку (ходит на любое количество клеток)
+- Автоматическое определение победителя
+
+### ИИ-противник
+- Алгоритм Minimax с Alpha-Beta Pruning
+- 4 уровня глубины поиска (2–8)
+- Оценочная функция: позиция, мобильность, контроль центра
+
+### AI Coach
+- Анализ каждого хода после завершения партии
+- Цветовая кодировка: отличный / хороший / неточность / ошибка
+
+### UX/UI
+- Тёмная и светлая темы
+- Звуковые эффекты (ход, взятие, превращение, победа)
+- Подсказки возможных ходов
+- История ходов в шахматной нотации
+- Анимации (Framer Motion)
+- Адаптивный дизайн (desktop + mobile)
+
+### Прогресс игрока
+- Профиль с именем и ELO-рейтингом
+- Статистика: игры, победы, поражения, винрейт
+- Серия побед (текущая и лучшая)
+- История всех сыгранных партий
+- Ранговая система (Новичок → Гроссмейстер)
+
+### Монетизация (UI)
+- Кнопка "Pro" с модальным окном подписки
+- Список Pro-функций: скины, турниры, расширенная аналитика
+
+## Технологический стек
+
+- **Next.js 16** (App Router)
+- **TypeScript**
+- **Tailwind CSS**
+- **Framer Motion**
+- **LocalStorage** — сохранение прогресса
+
+## Запуск
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Открой http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Сборка
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run build
+npm start
+```
